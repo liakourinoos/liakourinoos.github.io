@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@font-face {
+    font-family: "Inter";
+    src: url("./assets/fonts/Inter-Variable.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Inter";
+    src: url("./assets/fonts/Inter-Italic-Variable.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+:root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --card: #ffffff;
+    --card-foreground: #000000;
+    --primary: #206740;
+    --primary-foreground: #ffffff;
+    --secondary: #f7f7f8;
+    --secondary-foreground: #000000;
+    --muted: #f7f7f8;
+    --muted-foreground: #404040;
+    --accent: #edf6ef;
+    --accent-foreground: #267344;
+    --button-background: #267344;
+    --button-foreground: #ffffff;
+    --border: #e4e4e7;
+    --input: #e4e4e7;
+    --ring: #267344;
+    --radius: 0.5rem;
+}
+
+.dark {
+    --background: #090909;
+    --foreground: #fafafa;
+    --card: #141414;
+    --card-foreground: #fafafa;
+    --primary: #246d43;
+    --primary-foreground: #ffffff;
+    --secondary: #1b1b1b;
+    --secondary-foreground: #fafafa;
+    --muted: #1b1b1b;
+    --muted-foreground: #a3a3a3;
+    --accent: #232323;
+    --accent-foreground: #70bd87;
+    --button-background: #70bd87;
+    --button-foreground: #090909;
+    --border: #292929;
+    --input: #292929;
+    --ring: #70bd87;
+}
+
+.vamana-demo {
+    --plot-background: var(--card);
+    --plot-grid: var(--border);
+    --plot-label: var(--muted-foreground);
+    --plot-vamana: var(--accent-foreground);
+    --plot-query: #b6581a;
+    --plot-exact: #733bb0;
+}
+
+.dark .vamana-demo {
+    --plot-query: #f59e62;
+    --plot-exact: #c4a4ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+  }
+  h1 {
+    @apply text-6xl font-bold
+  }
+  button { 
+    @apply text-sm rounded-md text-center px-4 py-3 hover:cursor-pointer bg-primary hover:bg-accent-foreground text-white font-semibold;
+  }
+  h3 {
+    @apply text-2xl font-bold 
+  }
+}
